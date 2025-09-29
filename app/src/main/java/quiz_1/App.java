@@ -3,13 +3,76 @@
  */
 package quiz_1;
 
+import java.util.Scanner;
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
-        System.out.println();
+        Scanner sc = new Scanner(System.in);
+        int pilih = 0;
+        int pilihSubmenu = 0;
+        int radius;
+        int height;
+        int width;
+        int length;
+        int side;
+        Sphere sphere = null;
+        Cylinder cylinder = null;
+        Cuboid cuboid = null;
+        Cube cube = null;
+
+        
+        while (pilih != 3) {
+            System.out.println("Menu: ");
+            System.out.println("1. Add new 3D object");
+            System.out.println("2. Print all");
+            System.out.println("3. Exit");
+            pilih = sc.nextInt();
+            if(pilih == 1){
+                System.out.println("1. Sphere");
+                System.out.println("2. Cylinder");
+                System.out.println("3. Cuboid");
+                System.out.println("4. Cube");
+                pilihSubmenu = sc.nextInt();
+                switch (pilihSubmenu) {
+                    case 1:
+                        System.out.println("Masukkan Radius: ");
+                        radius = sc.nextInt();
+                        sphere = CreateObject.createObj(radius);
+                        break;
+                    case 2:
+                        System.out.println("Masukkan Radius: ");
+                        radius = sc.nextInt();
+                        System.out.println("Masukkan Height: ");
+                        height = sc.nextInt();
+                        cylinder = CreateObject.createObj(radius, height);
+                        break;
+                    case 3:
+                        System.out.println("Masukkan Width: ");
+                        width = sc.nextInt();
+                        System.out.println("Masukkan Height: ");
+                        height = sc.nextInt();
+                        System.out.println("Masukkan Length: ");
+                        length = sc.nextInt();
+                        cuboid = CreateObject.createObj(width, height, length);
+                        break;
+                    case 4:
+                        System.out.println("Masukkan Side: ");
+                        side = sc.nextInt();
+                        cube = CreateObject.createObj(side, true);
+                        break;
+                    default:
+                        break;
+                }
+            }else if (pilih == 2) {
+                System.out.println("Name: " + sphere.shapeName + ", Volume: " + sphere.getVolume() + ", Surface Area: " + sphere.getSurfaceArea());
+                System.out.println("Name: " + cylinder.shapeName + ", Volume: " + cylinder.getVolume() + ", Surface Area: " + cylinder.getSurfaceArea());
+                System.out.println("Name: " + cuboid.shapeName + ", Volume: " + cuboid.getVolume() + ", Surface Area: " + cuboid.getSurfaceArea());
+                System.out.println("Name: " + cube.shapeName + ", Volume: " + cube.getVolume() + ", Surface Area: " + cube.getSurfaceArea());
+            }
+        }
     }
 }
